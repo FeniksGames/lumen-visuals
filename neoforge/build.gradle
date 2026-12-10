@@ -1,0 +1,53 @@
+// Сборка под NeoForge. Код и ресурсы общие с Fabric (../src/main), здесь только точка входа
+// и neoforge.mods.toml. Запуск: ../gradlew -p neoforge build (jar → build/libs).
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev' version '2.0.150'
+}
+
+def rootProps = new Properties()
+file('../gradle.properties').withInputStream { rootProps.load(it) }
+version = rootProps.getProperty('version')
+group = 'dev.lumen'
+
+sourceSets.main {
+	java.srcDirs = ['../src/main/java', 'src/main/java']
+	resources.srcDirs = ['../src/main/resources', 'src/main/resources']
+}
+
+neoForge {
+	version = project.neo_version
+	runs {
+		client {
+			client()
+			gameDirectory = file('run')
+			// -Plumen.smoke=true — дымовой тест (dev.lumen.dev.SmokeTest)
+			systemProperty 'lumen.smoke', providers.gradleProperty('lumen.smoke').getOrElse('false')
+		}
+	}
+	mods {
+		lumen {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+	def props = [mod_version: project.version, neo_version: project.neo_version, minecraft_version_range: project.minecraft_version_range]
+	inputs.properties props
+	expand props
+	from 'src/main/templates'
+	into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Lumen_Visuals_NeoForge_1.0B.jar
+jar {
+	archiveFileName = "Lumen_Visuals_NeoForge_${project.version}.jar"
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 21
+	options.encoding = 'UTF-8'
+}

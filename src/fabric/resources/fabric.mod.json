@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "lumen",
+	"version": "${version}",
+	"name": "Lumen Visuals",
+	"description": "Визуальный мод: эффекты ударов, маркер цели, светлячки, круги прыжка, шлейфы, HUD и твики вида. Только косметика, без просвета сквозь стены.",
+	"authors": ["Feniks"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/lumen/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.lumen.fabric.LumenFabric"]
+	},
+	"mixins": [
+		"lumen.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

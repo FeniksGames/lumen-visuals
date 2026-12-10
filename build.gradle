@@ -1,0 +1,68 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Общий код (src/main) один на все загрузчики; здесь — только то, что нужно Fabric:
+// точка входа и fabric.mod.json. Сборки NeoForge/Forge/Quilt лежат в neoforge/, forge/, quilt/.
+sourceSets {
+	main {
+		java.srcDir 'src/fabric/java'
+		resources.srcDir 'src/fabric/resources'
+	}
+}
+
+loom {
+	runs {
+		client {
+			// Отдельная папка, чтобы тестовый клиент не мусорил в проекте
+			runDir = "run"
+		}
+	}
+}
+
+// Клиентский GameTest: ./gradlew runClientGameTest — сам создаёт мир,
+// бьёт моба, открывает меню и делает скриншоты (build/run/clientGameTest/screenshots)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "lumen-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+// Lumen_Visuals_Fabric_1.0B.jar
+remapJar {
+	archiveFileName = "Lumen_Visuals_Fabric_${project.version}.jar"
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}

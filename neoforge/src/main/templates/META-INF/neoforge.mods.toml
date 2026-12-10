@@ -1,0 +1,28 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="lumen"
+version="${mod_version}"
+displayName="Lumen Visuals"
+logoFile="assets/lumen/icon.png"
+authors="Feniks"
+description='''
+Визуальный мод: эффекты ударов, маркер цели, светлячки, круги прыжка, шлейфы, HUD и твики вида. Только косметика, без просвета сквозь стены.
+'''
+
+[[mixins]]
+config="lumen.mixins.json"
+
+[[dependencies.lumen]]
+	modId="neoforge"
+	type="required"
+	versionRange="[${neo_version},)"
+	ordering="NONE"
+	side="CLIENT"
+
+[[dependencies.lumen]]
+	modId="minecraft"
+	type="required"
+	versionRange="${minecraft_version_range}"
+	ordering="NONE"
+	side="CLIENT"

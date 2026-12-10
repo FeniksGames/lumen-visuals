@@ -1,0 +1,13 @@
+pluginManagement {
+	repositories {
+		gradlePluginPortal()
+		maven { url = 'https://maven.minecraftforge.net/' }
+	}
+}
+
+// как в MDK Forge: запускатор клиента (SlimeLauncher) хочет Java 8 — пусть Gradle скачает её сам
+plugins {
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'lumen-visuals-forge'

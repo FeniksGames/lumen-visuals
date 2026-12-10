@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "lumen-gametest",
+	"version": "1.0.0",
+	"name": "Lumen Visuals GameTest",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.lumen.test.LumenClientGameTest"]
+	},
+	"depends": {
+		"lumen": "*"
+	}
+}
